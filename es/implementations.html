@@ -3,39 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Implementaciones - Núcleo Mach</title>
+<meta name="theme-color" content="#1b4079">
+<title>Implementaciones | Núcleo Mach</title>
 <meta name="description" content="Núcleos que descienden de Mach o se construyeron sobre él, y su estado actual.">
+<meta property="og:title" content="Implementaciones | Núcleo Mach">
+<meta property="og:description" content="Núcleos que descienden de Mach o se construyeron sobre él, y su estado actual.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://machkernel.org/es/implementations.html">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://machkernel.org/og-image-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El núcleo Mach, explicado. machkernel.org">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://machkernel.org/es/implementations.html">
 <link rel="alternate" hreflang="en" href="https://machkernel.org/implementations.html">
 <link rel="alternate" hreflang="es-MX" href="https://machkernel.org/es/implementations.html">
 <link rel="alternate" hreflang="x-default" href="https://machkernel.org/implementations.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="page">
-<header>
-<a class="name" href="index.html">Mach</a>
-<nav aria-label="Páginas"><a href="index.html">Inicio</a><a href="concepts.html">Conceptos</a><a href="glossary.html">Glosario</a><a href="history.html">Historia</a><a href="implementations.html" aria-current="page">Implementaciones</a><a href="questions.html">Preguntas</a><a href="source.html">Código fuente</a><a href="reading.html">Lecturas</a><a href="../implementations.html" hreflang="en" lang="en">English</a></nav>
-</header>
-<main id="main">
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Inicio de Mach kernel">Mach kernel</a>
+<details class="menu"><summary>Contenido</summary><ul>
+<li><a href="concepts.html">Conceptos</a></li>
+<li><a href="glossary.html">Glosario</a></li>
+<li><a href="history.html">Historia</a></li>
+<li><a href="implementations.html" aria-current="page">Implementaciones</a></li>
+<li><a href="questions.html">Preguntas frecuentes</a></li>
+<li><a href="source.html">Cómo leer el código</a></li>
+<li><a href="reading.html">Lecturas</a></li>
+</ul></details>
+<a class="lang" href="../implementations.html" hreflang="en" lang="en">English</a>
+</div></header>
+<div class="wrap shell">
+<nav class="side" aria-label="Contenido"><ul>
+<li><a href="concepts.html">Conceptos</a></li>
+<li><a href="glossary.html">Glosario</a></li>
+<li><a href="history.html">Historia</a></li>
+<li><a href="implementations.html" aria-current="page">Implementaciones</a></li>
+<li><a href="questions.html">Preguntas frecuentes</a></li>
+<li><a href="source.html">Cómo leer el código</a></li>
+<li><a href="reading.html">Lecturas</a></li>
+</ul></nav>
+<main id="main" class="doc">
 <h1>Implementaciones</h1>
-<p>Mach se ha bifurcado muchas veces. Esta tabla enumera las que más preguntan.</p>
-<div class="scroll"><table>
-<tr><th>Nombre</th><th>Origen</th><th>Notas</th></tr>
+<p class="lead">Mach se ha bifurcado muchas veces. Estas son las versiones por las que más se pregunta.</p>
+<table class="t3">
+<tr class="h"><th scope="col">Nombre</th><th scope="col">Origen</th><th scope="col">Notas</th></tr>
 <tr><td><a href="https://www.cs.cmu.edu/afs/cs/project/mach/public/www/mach.html">CMU Mach</a></td><td>Carnegie Mellon, 1985 a 1994</td><td>El original. Mach 2.5 mantiene BSD en el núcleo y Mach 3.0 es el micronúcleo. Ya no se desarrolla.</td></tr>
 <tr><td><a href="https://www-old.cs.utah.edu/flux/mach4/html/Mach4-proj.html">Mach 4</a></td><td>Universidad de Utah, 1994 a 1996</td><td>Construido sobre el código de Mach 3.0 de CMU para corregir sus principales problemas. El proyecto GNU se pasó a él para el Hurd.</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/GNU_Mach">GNU Mach</a></td><td>Proyecto GNU, desde 1996</td><td>Desciende de Mach 4. Sigue siendo el micronúcleo predeterminado del GNU Hurd.</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/XNU">XNU</a></td><td>NeXT y Apple, de los noventa a hoy</td><td>El núcleo de macOS, iOS y las demás plataformas de Apple. Un Mach modificado combinado con código de BSD y el marco de controladores IOKit en un solo núcleo.</td></tr>
-<tr><td><a href="https://en.wikipedia.org/wiki/OSF/1">OSF/1</a></td><td>Open Software Foundation, desde 1988</td><td>Partió de Mach 2.5 y las versiones posteriores usaron Mach 3.0. La versión de Digital se volvió Digital UNIX y luego Tru64 UNIX. Descontinuado.</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/OSF/1">OSF/1</a></td><td>Open Software Foundation, desde 1990</td><td>Partió de Mach 2.5 y las versiones posteriores usaron Mach 3.0. La versión de Digital se volvió Digital UNIX y luego Tru64 UNIX. Descontinuado.</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/MkLinux">MkLinux</a></td><td>Apple y OSF Research Institute, 1996</td><td>Linux corriendo como un solo servidor sobre Mach 3.0, para Power Macintosh. Una demostración de una personalidad de SO en espacio de usuario. Descontinuado.</td></tr>
-<tr><td><a href="https://kyberos.org/es/">Mach X</a></td><td>Código nuevo, 2026</td><td>El núcleo de KyberOS. Un micronúcleo Mach puro para x86_64, sin código de BSD en el núcleo. Está en desarrollo temprano y corre en QEMU. Este sitio lo escriben sus autores.</td></tr>
-</table></div>
+<tr><td><a href="https://kyberos.org/es/">Mach X</a></td><td>Código nuevo, 2026</td><td>El núcleo de KyberOS, escrito por los autores de este sitio. Un micronúcleo Mach para procesadores Intel y AMD de 64 bits. Está en desarrollo temprano y solo corre en máquinas virtuales. El código es privado y no hay descarga pública.</td></tr>
+</table>
+<p class="next">Siguiente: <a href="questions.html">Preguntas frecuentes</a></p>
 </main>
-<footer>
-<p>Una referencia independiente sobre el núcleo Mach. No la operan la Universidad Carnegie Mellon, Apple ni el proyecto GNU.</p>
-<p>La escriben y mantienen las personas que construyen <a href="https://kyberos.org/es/">KyberOS</a>, un sistema operativo con micronúcleo Mach. Las correcciones son bienvenidas: <a href="https://github.com/lshyrilser1/machkernel-site/issues">abre un issue</a>.</p>
-</footer>
 </div>
+<footer class="foot"><div class="wrap">
+<p>Una referencia independiente sobre el núcleo Mach. No la operan la Universidad Carnegie Mellon, Apple ni el proyecto GNU.</p>
+<p>La escriben y mantienen las personas que construyen <a href="https://kyberos.org/es/">KyberOS</a>. Si encuentras un error, <a href="https://github.com/lshyrilser1/machkernel-site/issues">abre un issue</a>, por favor. © 2026 KyberOS.</p>
+</div></footer>
 </body>
 </html>

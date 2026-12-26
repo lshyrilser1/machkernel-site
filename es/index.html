@@ -3,50 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Núcleo Mach</title>
-<meta name="description" content="Te damos la bienvenida a una referencia breve e independiente sobre el núcleo Mach: qué es, de dónde viene, dónde corre hoy y por dónde empezar a leer.">
+<meta name="theme-color" content="#1b4079">
+<title>El núcleo Mach, explicado</title>
+<meta name="description" content="Una referencia clara e independiente sobre el núcleo Mach: cómo funciona, de dónde viene, qué sistemas lo usan hoy y dónde leer el código.">
+<meta property="og:title" content="El núcleo Mach, explicado">
+<meta property="og:description" content="Una referencia clara e independiente sobre el núcleo Mach: cómo funciona, de dónde viene, qué sistemas lo usan hoy y dónde leer el código.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://machkernel.org/es/">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://machkernel.org/og-image-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El núcleo Mach, explicado. machkernel.org">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://machkernel.org/es/">
 <link rel="alternate" hreflang="en" href="https://machkernel.org/">
 <link rel="alternate" hreflang="es-MX" href="https://machkernel.org/es/">
 <link rel="alternate" hreflang="x-default" href="https://machkernel.org/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="page">
-<header>
-<a class="name" href="index.html">Mach</a>
-<nav aria-label="Páginas"><a href="index.html" aria-current="page">Inicio</a><a href="concepts.html">Conceptos</a><a href="glossary.html">Glosario</a><a href="history.html">Historia</a><a href="implementations.html">Implementaciones</a><a href="questions.html">Preguntas</a><a href="source.html">Código fuente</a><a href="reading.html">Lecturas</a><a href="../" hreflang="en" lang="en">English</a></nav>
-</header>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Inicio de Mach kernel">Mach kernel</a>
+<nav aria-label="Páginas">
+<a href="concepts.html">Conceptos</a>
+<a href="glossary.html">Glosario</a>
+<a href="history.html">Historia</a>
+<a href="implementations.html">Implementaciones</a>
+<a href="questions.html">Preguntas</a>
+<a href="source.html">Código fuente</a>
+<a href="reading.html">Lecturas</a>
+</nav>
+<details class="menu"><summary>Contenido</summary><ul>
+<li><a href="concepts.html">Conceptos</a></li>
+<li><a href="glossary.html">Glosario</a></li>
+<li><a href="history.html">Historia</a></li>
+<li><a href="implementations.html">Implementaciones</a></li>
+<li><a href="questions.html">Preguntas frecuentes</a></li>
+<li><a href="source.html">Cómo leer el código</a></li>
+<li><a href="reading.html">Lecturas</a></li>
+</ul></details>
+<a class="lang" href="../" hreflang="en" lang="en">English</a>
+</div></header>
 <main id="main">
-<h1>Te damos la bienvenida a machkernel.org</h1>
-<p class="note">Sí, este es el otro tipo de kernel. Aquí no hay palomitas, aunque puedes traer las tuyas.</p>
-<p>Hola, y gracias por pasar por aquí. Esta es una referencia breve e independiente sobre el núcleo Mach. Quizás conociste el nombre en macOS, en el GNU Hurd o en un curso de sistemas operativos. Sea lo que sea que te trajo, nos da gusto que vinieras, y no necesitas saber nada de núcleos para empezar.</p>
-<p>Mantenemos las cosas pequeñas. Hasta un micronúcleo sabe cuándo parar.</p>
+<section class="band"><div class="wrap">
+<h1>El núcleo Mach, explicado</h1>
+<p>Mach nació como un núcleo de investigación en la Universidad Carnegie Mellon, y una versión modificada todavía corre dentro de cada Mac y cada iPhone. Este sitio explica cómo funciona, de dónde viene y dónde leer el código. No necesitas saber nada de núcleos para empezar.</p>
+<div class="btns"><a class="btn" href="concepts.html">Empieza por los conceptos</a><a class="txt" href="questions.html">Preguntas frecuentes</a></div>
+<div class="tree"><h2>Cincuenta años de Mach y sus parientes</h2>
+<svg viewBox="0 0 1120 346" role="img" aria-label="Cronología de Mach y los núcleos relacionados, de 1975 a hoy. Las mismas fechas están en las páginas de Historia e Implementaciones."><path d="M116.0 14V318" fill="none" stroke="#cbd6e6" stroke-width="1"/><text x="116.0" y="338" font-family="Source Sans, sans-serif" font-size="15" font-weight="400" fill="#5a6475" text-anchor="middle">1980</text><path d="M332.0 14V318" fill="none" stroke="#cbd6e6" stroke-width="1"/><text x="332.0" y="338" font-family="Source Sans, sans-serif" font-size="15" font-weight="400" fill="#5a6475" text-anchor="middle">1990</text><path d="M548.0 14V318" fill="none" stroke="#cbd6e6" stroke-width="1"/><text x="548.0" y="338" font-family="Source Sans, sans-serif" font-size="15" font-weight="400" fill="#5a6475" text-anchor="middle">2000</text><path d="M764.0 14V318" fill="none" stroke="#cbd6e6" stroke-width="1"/><text x="764.0" y="338" font-family="Source Sans, sans-serif" font-size="15" font-weight="400" fill="#5a6475" text-anchor="middle">2010</text><path d="M980.0 14V318" fill="none" stroke="#cbd6e6" stroke-width="1"/><text x="980.0" y="338" font-family="Source Sans, sans-serif" font-size="15" font-weight="400" fill="#5a6475" text-anchor="middle">2020</text><path d="M288.8 170C323.4 170 301.8 115 349.3 115" fill="none" stroke="#8793a8" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M345.0 170C383.8 170 349.3 280 405.4 280H463.8" fill="none" stroke="#8793a8" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M366.6 170C396.8 170 379.5 225 418.4 225H468.1" fill="none" stroke="#8793a8" stroke-width="2.5"/><path d="M8.0 170H224.0" fill="none" stroke="#8793a8" stroke-width="2.5"/><path d="M267.2 170C301.8 170 280.2 60 325.5 60H1101.0" fill="none" stroke="#1b4079" stroke-width="6"/><path d="M468.1 225H1101.0" fill="none" stroke="#1b4079" stroke-width="6"/><path d="M224.0 170H418.4" fill="none" stroke="#1b4079" stroke-width="14"/><circle cx="15.6" cy="170" r="6.5" fill="#ffffff" stroke="#8793a8" stroke-width="3"/><circle cx="137.6" cy="170" r="6.5" fill="#ffffff" stroke="#8793a8" stroke-width="3"/><circle cx="349.3" cy="115" r="6.5" fill="#ffffff" stroke="#8793a8" stroke-width="3"/><circle cx="418.4" cy="225" r="6.5" fill="#ffffff" stroke="#8793a8" stroke-width="3"/><circle cx="463.8" cy="280" r="6.5" fill="#ffffff" stroke="#8793a8" stroke-width="3"/><circle cx="1101.0" cy="170" r="6.5" fill="#ffffff" stroke="#8793a8" stroke-width="3"/><circle cx="325.5" cy="60" r="6.5" fill="#ffffff" stroke="#1b4079" stroke-width="4"/><circle cx="573.9" cy="60" r="6.5" fill="#ffffff" stroke="#1b4079" stroke-width="4"/><circle cx="468.1" cy="225" r="6.5" fill="#ffffff" stroke="#1b4079" stroke-width="4"/><circle cx="1101.0" cy="60" r="9" fill="#1b4079"/><circle cx="1101.0" cy="225" r="9" fill="#1b4079"/><text x="0" y="150" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">RIG y Aleph, 1975</text><text x="0" y="150" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#141b28" text-anchor="start">RIG y Aleph, 1975</text><text x="131.6" y="200" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">Accent, 1981</text><text x="131.6" y="200" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#141b28" text-anchor="start">Accent, 1981</text><text x="432.4" y="176" font-family="Source Sans, sans-serif" font-size="17" font-weight="700" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">Mach en Carnegie Mellon, 1985 a 1994</text><text x="432.4" y="176" font-family="Source Sans, sans-serif" font-size="17" font-weight="700" fill="#1b4079" text-anchor="start">Mach en Carnegie Mellon, 1985 a 1994</text><text x="323.5" y="40" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">NeXTSTEP, 1989</text><text x="323.5" y="40" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#141b28" text-anchor="start">NeXTSTEP, 1989</text><text x="567.9" y="40" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">Mac OS X, 2001</text><text x="567.9" y="40" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#141b28" text-anchor="start">Mac OS X, 2001</text><text x="1109.0" y="40" font-family="Source Sans, sans-serif" font-size="16" font-weight="700" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="end" aria-hidden="true">macOS y iOS, en uso hoy</text><text x="1109.0" y="40" font-family="Source Sans, sans-serif" font-size="16" font-weight="700" fill="#1b4079" text-anchor="end">macOS y iOS, en uso hoy</text><text x="365.3" y="121" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">OSF/1, 1990, descontinuado</text><text x="365.3" y="121" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#5a6475" text-anchor="start">OSF/1, 1990, descontinuado</text><text x="412.4" y="254" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">Mach 4, 1994 a 1996</text><text x="412.4" y="254" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#5a6475" text-anchor="start">Mach 4, 1994 a 1996</text><text x="472.1" y="207" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">GNU Mach, 1996</text><text x="472.1" y="207" font-family="Source Sans, sans-serif" font-size="16" font-weight="600" fill="#141b28" text-anchor="start">GNU Mach, 1996</text><text x="1109.0" y="207" font-family="Source Sans, sans-serif" font-size="16" font-weight="700" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="end" aria-hidden="true">GNU Mach, en uso hoy</text><text x="1109.0" y="207" font-family="Source Sans, sans-serif" font-size="16" font-weight="700" fill="#1b4079" text-anchor="end">GNU Mach, en uso hoy</text><text x="479.8" y="286" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="start" aria-hidden="true">MkLinux, 1996, descontinuado</text><text x="479.8" y="286" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#5a6475" text-anchor="start">MkLinux, 1996, descontinuado</text><text x="1109.0" y="152" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#e9eff8" stroke="#e9eff8" stroke-width="7" text-anchor="end" aria-hidden="true">Mach X (KyberOS), 2026, en desarrollo</text><text x="1109.0" y="152" font-family="Source Sans, sans-serif" font-size="16" font-weight="400" fill="#5a6475" text-anchor="end">Mach X (KyberOS), 2026, en desarrollo</text></svg>
+<ol class="tl"><li><b>1975: RIG y Aleph</b><span>Universidad de Rochester</span></li>
+<li><b>1981: Accent</b><span>Carnegie Mellon</span></li>
+<li><b>1985: Mach</b><span>Carnegie Mellon, hasta 1994</span></li>
+<li class="on"><b>1989: NeXTSTEP</b><span>Hoy macOS y iOS, en uso</span></li>
+<li><b>1990: OSF/1</b><span>Descontinuado</span></li>
+<li><b>1994: Mach 4</b><span>Universidad de Utah, hasta 1996</span></li>
+<li class="on"><b>1996: GNU Mach</b><span>En uso hoy</span></li>
+<li><b>1996: MkLinux</b><span>Descontinuado</span></li>
+<li><b>2026: Mach X</b><span>El núcleo de KyberOS, en desarrollo</span></li></ol></div>
+</div></section>
+<section class="sec"><div class="wrap two">
 <h2>Qué es Mach</h2>
-<p>Mach es un núcleo de sistema operativo que nació en la Universidad Carnegie Mellon en 1985. Parte de una idea sencilla: un núcleo solo necesita unas pocas cosas. Necesita una forma de ejecutar código (tareas e hilos), una forma de administrar la memoria y una forma de que los programas se manden mensajes entre sí. Todo lo demás, como los sistemas de archivos y los controladores de dispositivos, puede correr como programas comunes fuera del núcleo. El núcleo se mantiene pequeño y el resto del sistema se ocupa de lo suyo.</p>
-<p>El proyecto de CMU terminó en 1994, pero el núcleo siguió adelante. Mach es la base de XNU, el núcleo dentro de macOS y iOS de Apple, y es el micronúcleo predeterminado del GNU Hurd. Su diseño de memoria virtual se adoptó en 4.4BSD y todavía está en FreeBSD.</p>
-<h2>Por dónde empezar</h2>
-<dl>
-<dt>Soy nuevo en esto de los núcleos</dt>
-<dd>Lee primero <a href="concepts.html">Conceptos</a>. Explica tareas, hilos, puertos, mensajes y memoria virtual con palabras sencillas. Si alguna palabra no te suena, el <a href="glossary.html">Glosario</a> tiene una definición corta.</dd>
-<dt>Quiero saber cómo llegó Mach hasta aquí</dt>
-<dd><a href="history.html">Historia</a> va desde Rochester en los años setenta hasta los dispositivos que hoy corren Mach.</dd>
-<dt>Tengo una pregunta concreta</dt>
-<dd><a href="questions.html">Preguntas frecuentes</a> responde cosas como si Mach es lento, si todavía se usa y cómo se compara con L4. La de la velocidad la contestamos con honestidad, y prometemos no entrar en pánico.</dd>
-<dt>Quiero saber qué sistemas lo usan</dt>
-<dd><a href="implementations.html">Implementaciones</a> enumera los núcleos que descienden de Mach y cuáles siguen vivos.</dd>
-<dt>Quiero leer el código</dt>
-<dd><a href="source.html">Cómo leer el código</a> dice dónde encontrarlo y qué directorios abrir primero. <a href="reading.html">Lecturas</a> reúne los artículos originales, el archivo de CMU y algunas críticas posteriores.</dd>
-</dl>
-<h2>Acerca de este sitio</h2>
-<p>El sitio es pequeño a propósito y no pretende ser completo. No lo opera la Universidad Carnegie Mellon, Apple ni el proyecto GNU. Lo escriben y mantienen las personas que construyen <a href="https://kyberos.org/es/">KyberOS</a>, un sistema operativo con micronúcleo Mach puro.</p>
-<p>Si encuentras un error, o algo no queda claro, por favor avísanos. <a href="https://github.com/lshyrilser1/machkernel-site/issues">Abre un issue</a> o manda un pull request. Las correcciones son bienvenidas y te daremos las gracias. Nadie te va a pedir que reinicies nada.</p>
-</main>
-<footer>
-<p>Una referencia independiente sobre el núcleo Mach. No la operan la Universidad Carnegie Mellon, Apple ni el proyecto GNU.</p>
-<p>La escriben y mantienen las personas que construyen <a href="https://kyberos.org/es/">KyberOS</a>, un sistema operativo con micronúcleo Mach. Las correcciones son bienvenidas: <a href="https://github.com/lshyrilser1/machkernel-site/issues">abre un issue</a>.</p>
-</footer>
+<div>
+<p>Mach es un núcleo de sistema operativo que nació en la Universidad Carnegie Mellon (CMU) en 1985. Parte de una idea sencilla: un núcleo solo necesita unas pocas cosas. Necesita una forma de ejecutar código (tareas e hilos), una forma de administrar la memoria y una forma de que los programas se manden mensajes entre sí. Todo lo demás, como los sistemas de archivos y los controladores de dispositivos, puede correr como programas comunes fuera del núcleo.</p>
+<p>El proyecto de CMU terminó en 1994, pero el núcleo siguió adelante. Mach es la base de XNU, el núcleo de macOS y iOS de Apple, y es el micronúcleo predeterminado del GNU Hurd. Su diseño de memoria virtual se adoptó en 4.4BSD y todavía está en FreeBSD.</p>
 </div>
+</div></section>
+<section class="sec"><div class="wrap two">
+<h2>Qué hay en este sitio</h2>
+<ul class="cards">
+<li><a class="t" href="concepts.html">Conceptos</a>Tareas, hilos, puertos, mensajes y memoria virtual con palabras sencillas. Empieza aquí si el tema es nuevo para ti, con el <a href="glossary.html">glosario</a> a la mano.</li>
+<li><a class="t" href="history.html">Historia</a>Desde Rochester en los años setenta hasta los dispositivos que hoy corren Mach.</li>
+<li><a class="t" href="questions.html">Preguntas frecuentes</a>Si Mach es lento, si todavía se usa y cómo se compara con L4.</li>
+<li><a class="t" href="implementations.html">Implementaciones</a>Los núcleos que descienden de Mach y cuáles se siguen usando.</li>
+<li><a class="t" href="source.html">Cómo leer el código</a>Dónde encontrar el código y qué directorios abrir primero.</li>
+<li><a class="t" href="reading.html">Lecturas</a>Los artículos originales, el archivo de CMU y algunas críticas posteriores.</li>
+</ul>
+</div></section>
+<section class="sec"><div class="wrap two">
+<h2>Acerca de este sitio</h2>
+<div>
+<p>Esta es una referencia breve y no pretende ser completa. La escriben y mantienen las personas que construyen <a href="https://kyberos.org/es/">KyberOS</a>, un sistema operativo con su propio micronúcleo Mach. No la operan la Universidad Carnegie Mellon, Apple ni el proyecto GNU.</p>
+<p>Si encuentras un error, o algo no queda claro, por favor <a href="https://github.com/lshyrilser1/machkernel-site/issues">abre un issue</a> en GitHub. Con gusto lo corregimos.</p>
+</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Una referencia independiente sobre el núcleo Mach. No la operan la Universidad Carnegie Mellon, Apple ni el proyecto GNU.</p>
+<p>La escriben y mantienen las personas que construyen <a href="https://kyberos.org/es/">KyberOS</a>. Si encuentras un error, <a href="https://github.com/lshyrilser1/machkernel-site/issues">abre un issue</a>, por favor. © 2026 KyberOS.</p>
+</div></footer>
 </body>
 </html>

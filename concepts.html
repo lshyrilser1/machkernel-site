@@ -3,27 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concepts - Mach kernel</title>
+<meta name="theme-color" content="#1b4079">
+<title>Concepts | Mach kernel</title>
 <meta name="description" content="The main ideas in Mach: tasks, threads, ports, messages and virtual memory.">
+<meta property="og:title" content="Concepts | Mach kernel">
+<meta property="og:description" content="The main ideas in Mach: tasks, threads, ports, messages and virtual memory.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://machkernel.org/concepts.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://machkernel.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Mach kernel, explained. machkernel.org">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://machkernel.org/concepts.html">
 <link rel="alternate" hreflang="en" href="https://machkernel.org/concepts.html">
 <link rel="alternate" hreflang="es-MX" href="https://machkernel.org/es/concepts.html">
 <link rel="alternate" hreflang="x-default" href="https://machkernel.org/concepts.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="page">
-<header>
-<a class="name" href="index.html">Mach</a>
-<nav aria-label="Pages"><a href="index.html">Home</a><a href="concepts.html" aria-current="page">Concepts</a><a href="glossary.html">Glossary</a><a href="history.html">History</a><a href="implementations.html">Implementations</a><a href="questions.html">Questions</a><a href="source.html">Source</a><a href="reading.html">Reading</a><a href="es/concepts.html" hreflang="es-MX" lang="es-MX">Español</a></nav>
-</header>
-<main id="main">
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Mach kernel home">Mach kernel</a>
+<details class="menu"><summary>Contents</summary><ul>
+<li><a href="concepts.html" aria-current="page">Concepts</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="implementations.html">Implementations</a></li>
+<li><a href="questions.html">Common questions</a></li>
+<li><a href="source.html">Reading the source</a></li>
+<li><a href="reading.html">Reading</a></li>
+</ul></details>
+<a class="lang" href="es/concepts.html" hreflang="es-MX" lang="es-MX">Español</a>
+</div></header>
+<div class="wrap shell">
+<nav class="side" aria-label="Contents"><ul>
+<li><a href="concepts.html" aria-current="page">Concepts</a><ul>
+<li><a href="#tasks-and-threads">Tasks and threads</a></li>
+<li><a href="#ports-and-port-rights">Ports and port rights</a></li>
+<li><a href="#messages">Messages</a></li>
+<li><a href="#virtual-memory">Virtual memory</a></li>
+<li><a href="#servers-and-personalities">Servers and personalities</a></li>
+</ul></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="history.html">History</a></li>
+<li><a href="implementations.html">Implementations</a></li>
+<li><a href="questions.html">Common questions</a></li>
+<li><a href="source.html">Reading the source</a></li>
+<li><a href="reading.html">Reading</a></li>
+</ul></nav>
+<main id="main" class="doc">
 <h1>Concepts</h1>
-<p>The 1986 USENIX paper that introduced Mach describes four basic abstractions: tasks, threads, ports and messages. Memory management is built around them. This page covers each in a few sentences.</p>
-<h2>Tasks and threads</h2>
+<p class="lead">The 1986 USENIX paper that introduced Mach describes four basic abstractions: tasks, threads, ports and messages. Memory management is built around them. This page explains each one briefly.</p>
+<h2 id="tasks-and-threads">Tasks and threads</h2>
 <p>A <em>task</em> is a container for resources. It has an address space and a set of port rights, and it does not run anything by itself. A <em>thread</em> is the unit of execution. It runs inside a task, and a task can have many threads. This is different from a UNIX process, which combines both ideas in one object.</p>
-<h2>Ports and port rights</h2>
+<h2 id="ports-and-port-rights">Ports and port rights</h2>
 <p>A <em>port</em> is a message queue that the kernel owns and protects. Programs never touch the queue directly. They hold <em>port rights</em>, which are permissions to use a port. The main rights are:</p>
 <ul>
 <li><b>receive</b>, which lets the holder take messages off the queue. Only one task holds it at a time.</li>
@@ -31,18 +67,19 @@
 <li><b>send-once</b>, which allows a single send and is used for replies.</li>
 </ul>
 <p>A task can reach only the ports it has been given. Because of this, a port right works as a capability: what a program can do depends on what it holds, not on who it is.</p>
-<h2>Messages</h2>
+<h2 id="messages">Messages</h2>
 <p>Threads communicate by sending messages to ports. A message can carry plain data, port rights, and large regions of memory. Memory is sent without copying it up front: the receiver gets a copy-on-write mapping, and pages are copied only if one side writes to them.</p>
 <p>Writing the code for sending and receiving by hand is tedious, so Mach came with MIG, the Mach Interface Generator. It reads an interface definition and produces the stubs that turn a procedure call into a message and back.</p>
-<h2>Virtual memory</h2>
+<h2 id="virtual-memory">Virtual memory</h2>
 <p>Each task has its own address space, made of regions backed by <em>memory objects</em>. Mach allows a memory object to be managed by a user-space program called an external pager, which supplies pages when the kernel needs them. Copy-on-write is used throughout, including for the memory that tasks inherit when they are created.</p>
-<h2>Servers and personalities</h2>
-<p>In Mach 2.5 the BSD code lived inside the kernel. Mach 3.0 moved it out into user-space servers, which is what makes it a microkernel in the strict sense. A program talks to a server by sending messages, and several operating system interfaces can share one kernel. Early demonstrations ran BSD, DOS and Linux this way. Apple's XNU did not follow this path and keeps BSD inside the kernel.</p>
+<h2 id="servers-and-personalities">Servers and personalities</h2>
+<p>In Mach 2.5 the BSD code lived inside the kernel. Mach 3.0 moved it out into user-space servers, which is what makes it a microkernel in the strict sense. A program talks to a server by sending messages, and several operating system interfaces can share one kernel. Early demonstrations ran BSD, DOS and Linux this way. Apple’s XNU did not follow this path and keeps BSD inside the kernel.</p>
+<p class="next">Next: <a href="glossary.html">Glossary</a></p>
 </main>
-<footer>
-<p>An independent reference on the Mach kernel. It is not run by Carnegie Mellon University, Apple or the GNU project.</p>
-<p>Written and maintained by the people building <a href="https://kyberos.org">KyberOS</a>, a Mach microkernel OS. Corrections are welcome: <a href="https://github.com/lshyrilser1/machkernel-site/issues">open an issue</a>.</p>
-</footer>
 </div>
+<footer class="foot"><div class="wrap">
+<p>An independent reference on the Mach kernel. It is not run by Carnegie Mellon University, Apple or the GNU project.</p>
+<p>Written and maintained by the people building <a href="https://kyberos.org">KyberOS</a>. If you find a mistake, please <a href="https://github.com/lshyrilser1/machkernel-site/issues">open an issue</a>. © 2026 KyberOS.</p>
+</div></footer>
 </body>
 </html>
